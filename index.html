@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Running interval timer with 1 minute running and 1 minute rest periods">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Running Interval Timer</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="phase-indicator" id="phaseIndicator">
+            <span id="phaseText">Ready</span>
+        </div>
+        
+        <div class="timer-display" id="timerDisplay">
+            <span class="timer-value" id="timerValue">01:00</span>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+            <button id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+        
+        <div class="info">
+            <p>1 minute running • 1 minute rest</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

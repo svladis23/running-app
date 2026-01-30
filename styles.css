@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    background: white;
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.phase-indicator {
+    margin-bottom: 30px;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.phase-indicator.ready {
+    background-color: #e0e0e0;
+    color: #666;
+}
+
+.phase-indicator.running {
+    background-color: #4CAF50;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.phase-indicator.rest {
+    background-color: #FF9800;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.timer-display {
+    margin: 40px 0;
+}
+
+.timer-value {
+    font-size: 72px;
+    font-weight: bold;
+    color: #333;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    line-height: 1;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 20px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-height: 60px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.btn-primary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: #2196F3;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #0b7dda;
+}
+
+.btn-secondary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.info {
+    margin-top: 30px;
+    color: #666;
+    font-size: 16px;
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    
+    .timer-value {
+        font-size: 64px;
+    }
+    
+    .phase-indicator {
+        font-size: 20px;
+        padding: 12px 25px;
+    }
+    
+    .btn {
+        padding: 18px 25px;
+        font-size: 18px;
+        min-height: 56px;
+    }
+}
+
+/* Prevent text selection on buttons */
+.btn {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+    .container {
+        padding: 20px 25px;
+    }
+    
+    .timer-display {
+        margin: 20px 0;
+    }
+    
+    .timer-value {
+        font-size: 56px;
+    }
+    
+    .phase-indicator {
+        margin-bottom: 15px;
+        padding: 10px 20px;
+        font-size: 18px;
+    }
+    
+    .controls {
+        margin-top: 20px;
+        gap: 10px;
+    }
+    
+    .btn {
+        padding: 15px 20px;
+        font-size: 16px;
+        min-height: 50px;
+    }
+}
